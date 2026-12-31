@@ -1,7 +1,5 @@
 # People and animals
 
-The kit has ready stand-ins: `createPerson()` and `createAnimal('wolf' | 'tiger' | 'deer' | 'horse' | 'cow')`, with planted feet, real gaits, fur, blinking and gaze. Use them from the middle distance. For a human face in close-up, load a real rigged model and keep only the movement rules below. Say so to the user instead of showing the stand-in's face up close.
-
 Viewers judge faces and animals harder than anything else, so use this section whenever one is close to the camera. Work in this order: base model, skin or coat, eyes, then movement.
 
 ## Before starting
@@ -57,6 +55,8 @@ Viewers judge faces and animals harder than anything else, so use this section w
   - Trot: diagonal pairs together, with a small bounce.
   - Pace: both legs on one side together, as camels do.
   - Gallop: hind pair then front pair, each foot slightly apart, with a moment when all feet are in the air.
+- **Plant the feet.** When a foot lands, store its world position and hold it there until it lifts, then bend the leg to reach it. Step length is speed times the share of the stride on the ground, divided by strides per second. Feet that only play a loop will slide.
+- **When to change gait.** Use speed squared divided by (9.81 times leg length). Walk below about 0.5, trot up to about 2.5, gallop above. The same rule fits small and large animals.
 - Elephants and some others differ, so check video of the species.
 - **Spine.** It bends and stretches in a cat or dog gallop, and stays fairly stiff in a horse, cow or rhino.
 - **Hips, chest and head** rise and fall at different times, not as one block. Shoulder blades slide under the skin, most visibly in big cats.

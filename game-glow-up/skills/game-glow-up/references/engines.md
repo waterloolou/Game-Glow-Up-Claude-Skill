@@ -1,6 +1,6 @@
 # Where things are in each engine
 
-The kit is tested in Three.js only. For Unity, Unreal, Godot and Blender these are starting points from documentation and general knowledge: tell the user they are untested, and check the installed version's docs.
+These are starting points from documentation and general knowledge: tell the user they are untested, and check the installed version's docs.
 
 | | Unity (URP) | Unreal | Godot 4 |
 |---|---|---|---|

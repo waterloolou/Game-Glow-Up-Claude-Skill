@@ -19,7 +19,7 @@ Runs on   laptops, 60 fps                 Left out   snow, crowds
 
 ## The eight looks
 
-`style('name')` in the kit holds the exact numbers. In other engines, copy the direction.
+Turn the chosen row into one set of numbers that every light, surface and effect reads from.
 
 | Look | Light | Surfaces | Camera |
 |---|---|---|---|
@@ -50,8 +50,6 @@ Starting points, to be trimmed or extended after looking at the project.
 - **City at night or cyberpunk:** real places, instancing, wet planar reflections, emissive bloom, fake god rays, haze, two-color palette, color grading.
 - **Close-up of a person:** good base model, layered skin, subsurface scattering, two-layer eyes, hair cards or strands, face movement, large soft key light, color grading.
 - **Wildlife scene:** real anatomy, two-coat fur with a flow map, correct gait, late tail and ears, feet planted on uneven ground, real terrain, haze, sound pass, color grading.
-- **Storm or survival scene:** weather, shared wind, plants, cloth, wet surfaces, fire and smoke as the warm light, fog, sound pass, color grading.
-- **Battle or action scene:** readability, game feel, destruction, layered effects, fire and smoke, scale cues, sound pass, color grading.
 - **Storm or survival scene:** weather, shared wind, plants, cloth, wet surfaces, fire and smoke as the warm light, fog, sound pass, color grading.
 - **Battle or action scene:** readability, game feel, destruction, layered effects, fire and smoke, scale cues, sound pass, color grading.
 - **Card or menu game:** menu and interface feel, layered effects, squash and stretch, sound pass, color grading.

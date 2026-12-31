@@ -1,6 +1,6 @@
 ---
 name: game-glow-up
-description: Use when building or upgrading a game, 3D scene, animation or other visual project, in 2D or 3D, including realistic people and animals, or when asked to make it better, more realistic, or less like a toy, or to fix flat, plastic, dark or laggy graphics. Applies named graphics techniques in order, with a ready code kit for Three.js, canvas and PyGame, and settings for Unity, Unreal, Godot and Blender.
+description: Use when building or upgrading a game, 3D scene, animation or other visual project, in 2D or 3D, including realistic people and animals, or when asked to make it better, more realistic, or less like a toy, or to fix flat, plastic, dark or laggy graphics. Applies named graphics techniques in order for Three.js, canvas, PyGame, Unity, Unreal, Godot and Blender.
 ---
 
 # Game Glow Up
@@ -11,8 +11,8 @@ description: Use when building or upgrading a game, 3D scene, animation or other
 
 | The user has | Read |
 |---|---|
-| A Three.js game that looks plain | `references/kit.md`, then `upgrade()` and `createStage()` |
-| A 2D game (canvas or PyGame) | `references/kit.md`, 2D part, and the 2D table in `references/engines.md` |
+| A Three.js game that looks plain | the Three.js part of `references/engines.md` |
+| A 2D game (canvas or PyGame) | the 2D table in `references/engines.md` |
 | A game in Unity, Unreal or Godot, or a Blender scene | `references/engines.md` |
 | A new game, or no clear look yet | `references/styles.md`: one round of questions, eight looks, recipes |
 | People or animals | `references/living.md` |
@@ -20,17 +20,17 @@ description: Use when building or upgrading a game, 3D scene, animation or other
 | A technique to build | its rung in `references/ladder.md` |
 | A need for models, textures or sounds | `references/assets.md` |
 
-Read only what the task needs.
+Read only what the task needs. Write the code for this project, in its own style and structure.
 
 ## Workflow
 
-1. **Look first.** Run the project and take pictures (`scripts/capture.mjs` for browser games): start, a typical moment, the busiest moment. Keep them as the "before". Note the engine, the target device and the frame rate. Keep an untouched copy or a git commit.
+1. **Look first.** Run the project and take pictures: start, a typical moment, the busiest moment. Keep them as the "before". Note the engine, the target device and the frame rate. Keep an untouched copy or a git commit.
    - For a new project, settle the look first (`references/styles.md`), then make a blockout: plain boxes with the final camera and movement. Get that feeling right while changes are quick.
 2. **Diagnose.** Name what looks fake with the table below. Judge the picture, not the code. Tell the user the top three in plain words.
 3. **Pick 4 to 8 techniques** that fix those faults and suit the subject. Whatever fills the most screen gets the most work. Show the picks in one short list, then start. Wait for approval only if a pick changes the art style or gameplay.
 4. **Add them one at a time, in ladder order:** shape, surface, light, water, life and weight, glow and air, game layer, camera look. Sound can run beside it. After each: run it, take the same picture, compare, check the frame rate. If there is a reference picture, name the biggest difference from it and fix that next.
 5. **If a step breaks something, undo only that step.** Each technique has its own function and an on/off switch.
-6. **Look and fix, at least two rounds.** Take pictures from the player's eye, toward the light, close up, and in motion. Shrink one to thumbnail size: what gives it away first? Fix that, using the fault table in `references/numbers.md`. In Three.js, `readPicture()` gives numbers.
+6. **Look and fix, at least two rounds.** Take pictures from the player's eye, toward the light, close up, and in motion. Shrink one to thumbnail size: what gives it away first? Fix that, using the fault table in `references/numbers.md`.
 7. **Finish with color grading.** It always goes last.
 8. **Check it is still the same game.** Same rules, controls, speeds, collision, saves and network messages. Run the tests. With seeded randomness, compare the game state before and after.
 9. **Report** in a few plain lines: what changed, before and after pictures, the frame rate before and after, and what still looks weakest. Never call something working that was not run, and say which device or browser it was seen in.
@@ -77,14 +77,6 @@ Keep gameplay unchanged unless the user asked for it. Freezing on hits and forgi
 | Far away looks as sharp as near | Haze, atmospheric scattering |
 | Light has no presence in the air | Volumetric light or fog |
 | Sky is empty | Volumetric clouds |
-| Weather is only falling lines | Weather |
-| Trees and grass look like plastic or stand frozen | Plants, wind |
-| Everything feels small, like a model kit | Scale cues |
-| Fire is an orange blob | Fire and smoke |
-| Clothes and flags are stiff | Cloth |
-| Broken things just vanish | Destruction |
-| Enemies or pickups get lost in the scenery | Readability |
-| Shots look random or the camera feels like a drone | Camera work |
 | Weather is only falling lines | Weather |
 | Trees and grass look like plastic or stand frozen | Plants, wind |
 | Everything feels small, like a model kit | Scale cues |

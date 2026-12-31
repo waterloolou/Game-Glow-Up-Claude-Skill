@@ -25,7 +25,7 @@ Non-metal base colors stay between about 30 and 240 of 255. Natural colors are d
 
 ## Brightness of the finished picture (0 to 1)
 
-`readPicture()` in the kit measures these.
+Read these from a screenshot of the finished picture.
 
 | Time | Average | |
 |---|---|---|
@@ -59,7 +59,7 @@ Showcase clips are often rendered offline, sometimes taking many seconds per fra
 - Offer low, medium and high presets when there are three or more heavy effects. Cap device pixel ratio at 2.
 - For a video or pre-rendered animation, the frame budget does not apply. Use full quality.
 
-Cut in this order: pixel ratio, shadow size, ambient occlusion, bloom levels, number of small things, fur layers. A headless or software browser shows the right picture but a wrong frame rate, so ask the user for the F3 numbers.
+Cut in this order: pixel ratio, shadow size, ambient occlusion, bloom levels, number of small things, fur layers. A headless or software browser shows the right picture but a wrong frame rate, so ask the user for the real frame rate.
 
 ## Look and fix: what you see, what to change
 

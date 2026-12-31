@@ -1,6 +1,6 @@
 # The ladder: every technique, in order
 
-Read only the rungs you picked. Techniques marked with `code` names exist in the kit (see kit.md).
+Read only the rungs you picked.
 
 Apply the chosen techniques in this order. Later rungs depend on earlier ones: reflections need something worth reflecting, and bloom needs correct light values.
 
@@ -23,9 +23,6 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Scale cues.** Big things need small familiar things beside them: doors, railings, people, birds, windows. Give large objects finer detail, more haze and slower movement than small ones.
 - **Plants.** Mix sizes, ages and a few dead ones, and grow them in clusters with gaps, denser near water and shade. Leaves let light through, so add a warm glow when backlit. Build big trees with real branches near the camera and flat cards far away.
 
-- **Scale cues.** Big things need small familiar things beside them: doors, railings, people, birds, windows. Give large objects finer detail, more haze and slower movement than small ones.
-- **Plants.** Mix sizes, ages and a few dead ones, and grow them in clusters with gaps, denser near water and shade. Leaves let light through, so add a warm glow when backlit. Real branches near the camera, flat cards far away.
-
 ## 2. Surface
 - **PBR materials and textures.** Base color, roughness, metalness and normal maps. Add wear that tells a story: moss, rust, scratches, wet stone, worn metal edges. Varying roughness matters more than extra color detail.
 - **Bump / normal maps.** Fake small relief without adding geometry.
@@ -33,10 +30,6 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Subsurface scattering.** Light enters and glows back out, so thin and backlit parts are brighter and more saturated: ice, snow, leaves, wax, ears. In real time, fake it with a tinted back-light term scaled by thinness.
 
 - **Believable values.** Things are metal or not, so keep metalness at 0 or 1 except at dirt and rust edges. Avoid pure black and pure white base colors: about 30 to 240 out of 255 for non-metals. Water bends light by 1.33 and glass by about 1.5. Never paint shadows or highlights into the base color.
-- **Hide the repeat.** Mix two tilings of different size, blend in large soft color patches, and break up seams with decals such as cracks, stains and leaves.
-- **Wear where it happens.** Dirt gathers in corners and low down, edges get polished or chipped, rain leaves streaks under ledges.
-
-- **Believable values.** Things are metal or not, so keep metalness at 0 or 1 except at dirt and rust edges. Avoid pure black and pure white base colors. Never paint shadows or highlights into the base color.
 - **Hide the repeat.** Mix two tilings of different size, blend in large soft color patches, and break up seams with decals such as cracks, stains and leaves.
 - **Wear where it happens.** Dirt gathers in corners and low down, edges get polished or chipped, rain leaves streaks under ledges.
 
@@ -76,11 +69,6 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Fire and smoke.** Bright yellow-white core, orange edges, dark smoke above. Flames rise, stretch and tear off. Add a flickering light, sparks and heat shimmer. Smoke is lit by the scene and grows as it slows.
 - **Destruction.** Swap to a pre-broken version at the moment of impact, with small pieces near the hit and large ones farther out. Add dust that hides the swap, let pieces settle, then fade the smallest. Leave a scar behind.
 
-- **Wind.** One shared wind direction and gust pattern moves grass, trees, flags, smoke, rain and hair together. Trunks sway slowly, leaves flutter quickly.
-- **Cloth.** Simulate only capes, flags and hems, pinned at the seams, with simple collision shapes on the body. For distant or cheap cloth, move the vertices with noise.
-- **Fire and smoke.** Bright yellow-white core, orange edges, dark smoke above. Flames rise, stretch and tear off. Add a flickering light, sparks and heat shimmer. Smoke is lit by the scene and grows as it slows.
-- **Destruction.** Swap to a pre-broken version at the moment of impact, with small pieces near the hit and large ones farther out. Add dust that hides the swap, let pieces settle, then fade the smallest. Leave a scar behind.
-
 ## 6. Glow and atmosphere
 - **Emissive bloom.** Only truly bright things glow. Pair each important glowing object with a real light so it lights its surroundings.
 - **Haze / atmospheric scattering.** Distant things fade toward the sky color near the horizon and warm up near a low sun.
@@ -95,24 +83,15 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
   - Dust or sand: warm haze, low streams along the ground, dull surfaces.
 - **Time of day.** Move sun height, sun color, sky, fog and exposure together from one setting. Low warm sun flatters most scenes, and noon is the hardest.
 
-- **Weather.** Change the whole scene, not only the sky.
-  - Rain: darker and shinier ground, puddles in low spots, splashes, drips from edges, softer shadows, closer fog.
-  - Snow: build-up on top faces only, footprints, blue shade, quiet sound.
-  - Dust or sand: warm haze, low streams along the ground, dull surfaces.
-- **Time of day.** Move sun height, sun color, sky, fog and exposure together from one setting. Low warm sun flatters most scenes, and noon is the hardest.
-
 ## 7. Game layer (games only)
 - Clear objective, control hints, styled health and ammo bars, hit numbers, cooldown states, enemy states such as enraged, win and lose screens.
 - **Menu and interface feel.** Every button reacts to hover, press and release within about 0.1 seconds, with a small scale or tilt and a sound. Numbers count up, cards and panels ease in with a slight overshoot, and big scores get a bigger reaction than small ones. Never make the player wait for an animation.
 - Style the pause, settings and loading screens too, and check that everything works with a controller or touch if those are supported.
 - **Readability.** The player must find themselves, enemies and danger at a glance. Keep scenery darker, duller and less detailed than characters, give each side its own color and shape, and add a rim light if needed. Check with the picture shrunk to a thumbnail and in grayscale. If an effect hides something important, cut the effect.
-- **Readability.** The player must find themselves, enemies and danger at a glance. Keep scenery darker, duller and less detailed than characters, give each side its own color and shape, and add a rim light if needed. Check with the picture shrunk to a thumbnail and in grayscale. If an effect hides something important, cut the effect.
 - Never leave default unstyled buttons or plain `SCORE: 0` boxes.
 
 ## 8. Camera and film look, always at the end
 - **Camera work.** Move the camera as if it had weight: ease in and out, slight lag behind the subject, no sudden stops. Use one clear subject per shot, off center, with something in the foreground. Long lenses for faces and huge distant things, wide ones for speed and tight rooms. Move slower than feels right.
-- **Depth of field.** For cutscenes and menus. Focus on the subject's near eye and blur gently. Keep it off or very weak during play.
-- **Camera work.** Move the camera as if it had weight: ease in and out, slight lag behind the subject, no sudden stops. One clear subject per shot, off center, with something in the foreground. Long lenses for faces and huge distant things, wide ones for speed and tight rooms.
 - **Depth of field.** For cutscenes and menus. Focus on the subject's near eye and blur gently. Keep it off or very weak during play.
 - **Motion blur.** Makes the same speed feel faster. Keep the hero object sharp and blur the surroundings. Provide an off switch.
 - **Lens and film wear.** For a realistic or found-footage look only: slight lens distortion, fine noise, softer edges. Keep it subtle in a playable game, and keep the HUD out of it.

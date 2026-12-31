@@ -2,7 +2,7 @@
 
 Original code, free to use in any project (MIT). `kit/` is for Three.js, `kit2d/` for canvas and PyGame, `scripts/` for the command line. Tested on Three.js r160 and the current version, in WebGL. It does not use WebGPU.
 
-Copy `kit/` into the project. Do not retype it. Read a file before changing it.
+Copy `kit/` into your project and import from it. This folder is not part of the Claude plugin.
 
 ## Upgrade a finished Three.js game
 
