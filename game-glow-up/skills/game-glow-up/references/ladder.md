@@ -27,6 +27,7 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **PBR materials and textures.** Base color, roughness, metalness and normal maps. Add wear that tells a story: moss, rust, scratches, wet stone, worn metal edges. Varying roughness matters more than extra color detail.
 - **Bump / normal maps.** Fake small relief without adding geometry.
 - **Creature skin.** Low roughness wet highlights, color variation, fine normal detail, slight subsurface tint.
+- **Something to reflect.** Shiny things show the room, so build the room: a sky or environment map, plus one or two bright panels and a dark one behind the camera. In a dark scene use your own panels and turn the environment down. Long soft highlights suit metal, and small round ones look like dots.
 - **Subsurface scattering.** Light enters and glows back out, so thin and backlit parts are brighter and more saturated: ice, snow, leaves, wax, ears. In real time, fake it with a tinted back-light term scaled by thinness.
 
 - **Believable values.** Things are metal or not, so keep metalness at 0 or 1 except at dirt and rust edges. Avoid pure black and pure white base colors: about 30 to 240 out of 255 for non-metals. Water bends light by 1.33 and glass by about 1.5. Never paint shadows or highlights into the base color.
@@ -37,6 +38,7 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Color base, before any light is tuned.** Linear color space, HDR rendering, and a filmic tone mapper. AgX keeps color in very bright areas, ACES has more contrast but washes bright colors toward white. Fix the exposure first, then balance sun, sky and lamps against each other. An indoor lamp should not outshine the sun.
 - **Ambient occlusion.** Soft dark contact where surfaces meet, so objects sit on the ground. Look at the occlusion-only view while tuning, and match its radius to the scene's scale.
 - **Restraint.** One clear main light and real darkness look more real than many lights. Never set a light's red, green or blue to zero, because that color can't be graded back. Judge lighting on the real models, not on grey test shapes.
+- **Light direction.** About 30 to 45 degrees to the side shows shape. Very low across a surface brings out grain, brick and cloth. Behind gives an outline. Straight from the camera hides shape.
 - **Shadows.** One main light with soft shadows, fitted tightly to the visible area.
 - **Bounced light (global illumination).** Add this right after shadows, or the shaded side goes black. In real time, approximate it with an environment map, sky and ground fill light, light probes, or baked lightmaps.
 - **Dynamic lighting.** Lights that move across the subject, such as streetlights sweeping over a car.
@@ -51,6 +53,8 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Buoyancy.** Sample the same wave function at several hull points, and set height, pitch and roll from it.
 - **Suspension.** Spring and damper per wheel, with body roll and pitch, so bumps are visible.
 - **Physics.** Things bend, squeeze, snap and leave debris.
+- **Knock-on movement.** A hit travels: the crate lands, the lamp above swings, the puddle ripples, dust jumps. Keep one list of knocks with place, time and strength, and let nearby things, the camera and the sound all read from it. Each one dies away at its own rate, tall things slowly and short ones quickly.
+- **Taken apart.** For inspect screens and weapon or ship menus. Use true parts, and move each the way it would really come off: bolts out, rings along the axle, shells back. They leave in order with more space than looks right, and return last one first, speeding up.
 - **Procedural limbs.** Tentacles, tails and ropes: use a joint chain with follow-through and a clear target.
 - **Particles.** Spray, sparks, smoke, splinters. Tie the rate to speed or impact force, and pool them.
 
@@ -88,6 +92,7 @@ Apply the chosen techniques in this order. Later rungs depend on earlier ones: r
 - **Menu and interface feel.** Every button reacts to hover, press and release within about 0.1 seconds, with a small scale or tilt and a sound. Numbers count up, cards and panels ease in with a slight overshoot, and big scores get a bigger reaction than small ones. Never make the player wait for an animation.
 - Style the pause, settings and loading screens too, and check that everything works with a controller or touch if those are supported.
 - **Readability.** The player must find themselves, enemies and danger at a glance. Keep scenery darker, duller and less detailed than characters, give each side its own color and shape, and add a rim light if needed. Check with the picture shrunk to a thumbnail and in grayscale. If an effect hides something important, cut the effect.
+- **Icons.** One family: same grid, line weight, corner rounding and angle of light. Judge them at the size they are used, on light and dark, beside their neighbors. If one looks small or off center, fix it by eye, not by its box.
 - Never leave default unstyled buttons or plain `SCORE: 0` boxes.
 
 ## 8. Camera and film look, always at the end

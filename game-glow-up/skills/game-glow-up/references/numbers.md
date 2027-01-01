@@ -69,6 +69,11 @@ Cut in this order: pixel ratio, shadow size, ambient occlusion, bloom levels, nu
 | Shadow detached from the feet | Less bias |
 | Shadow edges crawl when moving | Snap the shadow box to whole shadow pixels |
 | Metal is black | No environment map |
+| Metal is flat grey | The environment is empty: add bright and dark panels |
+| Two close surfaces flicker | Move them apart a little, or raise the camera's near distance |
+| A glowing thing is pure white | Lower its strength until its color returns, and let bloom do the rest |
+| Fast wheels shrink or wobble | They are being moved in straight lines between frames: turn them |
+| Fine lines crawl far away | Keep any pattern wider than two pixels, or fade it out |
 | Bumps look like dents | Flip green in the normal map |
 | White paint glows | Raise where bloom starts |
 | Dark lines or stains in flat areas | Ambient occlusion radius or bias |

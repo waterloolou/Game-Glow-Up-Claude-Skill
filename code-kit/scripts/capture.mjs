@@ -5,7 +5,17 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import puppeteer from "puppeteer-core";
+import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+const puppeteer = (
+  await import("puppeteer-core").catch(async () => {
+    try {
+      return await import(pathToFileURL(createRequire(path.resolve("x.js")).resolve("puppeteer-core")));
+    } catch {
+      throw new Error('Run "npm i puppeteer-core" in your project folder first.');
+    }
+  })
+).default; // also found when this file lives outside the project
 const [target, ...rest] = process.argv.slice(2);
 if (!target) {
   console.log(

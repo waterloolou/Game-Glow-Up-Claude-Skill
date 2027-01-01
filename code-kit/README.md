@@ -35,6 +35,12 @@ stage.render(dt, player.position); meter.tick();
 | `living.js`, `body.js` | animals and people; `buildBody(bones)` for your own creatures |
 | `feel.js` | `hit`, `puff`, shake, freeze, `spring`, `chaseCamera`, `jumpHelper` |
 | `sound.js` | steps by ground, hits, whoosh, engine, ambience, room echo, all made in code |
+| `matter.js` | say what a thing is made of, and bounce, squash, sound, dust, shake and nearby things follow: `world.drop(crate, 'wood')`, `world.loose(lamp)`, `world.knock(point, 0.8, 'stone')`. Try it in `demo/matter.html` |
+| `move.js` | `createSwing` (weapon fastest at contact, same time to hit), `createTail`, `createLook` (head turn with dip and blink), `takeApart` |
+| `pixelart.js` | `createPixelArt`: 3D as clean pixel art that does not shimmer. Use instead of `stage.render` |
+| `parts.js` | builds a `parts.json` plan ([guide](../game-glow-up/skills/game-glow-up/references/blueprint.md)) and gives its silhouette |
+| `combat.js` | eight attack effects, palettes, sprite sheets ([guide](../game-glow-up/skills/game-glow-up/references/combat.md)) |
+| `combo.js`, `action.js` | fights on any rigged person, shape-changing weapon, trails, ink lines, lock-on camera ([guide](../game-glow-up/skills/game-glow-up/references/action.md)) |
 | `check.js` | `readPicture`, `createMeter` (F3), `createPanel` (F4, copies settings) |
 
 ## Rules that prevent trouble
@@ -48,6 +54,7 @@ stage.render(dt, player.position); meter.tick();
 - At a gallop a leg can fall short of its planted spot by up to about 20 cm. It is hard to see at speed, but do not film it in slow motion.
 - Painting surfaces and growing land takes a moment. Do it during loading.
 - `createWater` and `createWeather` need the `stage`.
+- `matter.js` is for pictures only. When a falling thing can hurt someone, or the game is online, let the game move it and call `knock()` where it lands.
 
 ## 2D
 
@@ -62,4 +69,30 @@ stage.render(dt, player.position); meter.tick();
 | `node capture.mjs game --at 2,5 --keys "w:1500"` | pictures and console errors of a browser game |
 | `node one-file.mjs game/index.html game.html` | one HTML file that opens with a double click |
 | `blender -b -P blender_tools.py -- in.glb out.glb --tris 8000 --size 1.8 --lods 3 --collider` | scale, pivot, normals, simpler versions, collision shape; `--bake high.glb` keeps fine detail, `--preview look.png --clay` checks shape |
+| `python blueprint.py measure / trace / check / draw / build / judge` | real sizes from pictures, a checked plan, the model, and what is off in cm |
+| `node bake-combo.mjs fight.json baked.json` | a fight as numbers for every frame |
+| `blender -b -P action_scene.py -- baked.json out.blend --model hero.glb` | the same fight as a Blender scene |
 
+`demo/combat.html` is the combat workbench and `demo/matter.html` shows materials falling. `demo/index.html` shows the rest: before and after, styles, times, weather. Serve this folder and open `/demo/index.html`.
+
+## Combat effects
+
+```js
+const combat = createCombat({ scene, world, sound });   // world: createMatter, so lamps and crates react to hits
+combat.warm(renderer, camera);                          // while loading, or the first cast freezes the game
+combat.cast('skyLance', { at: player.position, yaw: player.rotation.y, palette: '#3aa0ff' });
+combat.update(dt);                                      // every frame
+```
+
+Moves: `crossCut`, `bladeFall`, `skyLance`, `deepFunnel`, `stormCall`, `farDoor`, `faultLine`, `starDrop`. `palette` is a name (`tide`, `ember`, `venom`, `dusk`, `gold`, `frost`, `blood`) or one color. Take damage times from `MOVES[name].hits`, never from the pictures. `combat.reduced = true` gives softer flashes.
+
+## Action scenes
+
+`plan(list)` turns a list of moves into a fight, and `createAction` plays it on any person rigged with Mixamo, VRoid, Unreal or Rigify names. It was tested with two Mixamo characters. `demo/combat.js` shows the whole setup.
+
+```
+node scripts/bake-combo.mjs fight.json baked.json --fps 60
+blender -b -P scripts/action_scene.py -- baked.json fight.blend --model hero.glb --color "#3aa0ff" --still 330 look.png
+```
+
+Leave out `fight.json` (`node scripts/bake-combo.mjs baked.json`) for a 28-second example. Needs Blender 5.

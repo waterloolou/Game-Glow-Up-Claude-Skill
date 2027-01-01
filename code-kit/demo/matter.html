@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    What is it made of?
+  </title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #15171a;
+      font: 15px system-ui;
+      color: #fff;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+    }
+    #bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      translate: -50% 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      width: min(96vw, 760px);
+    }
+    button {
+      font: inherit;
+      padding: 10px 14px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: #1b1b1be0;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #3a3a3a;
+    }
+    :focus-visible {
+      outline: 2px solid #fff;
+    }
+    label {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #1b1b1be0;
+      padding: 0 14px;
+      height: 44px;
+      border-radius: 8px;
+    }
+  </style>
+  <div id="bar">
+    <button id="drop">Drop them all</button><button id="swing">Swing</button
+    ><button id="pixel" aria-pressed="false">Pixel art</button><button id="sound">Sound</button
+    ><label>Take apart <input id="open" type="range" min="0" max="1" step="0.01" value="0" /></label>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./matter.js"></script>
+</html>

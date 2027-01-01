@@ -9,6 +9,8 @@ For a new game or a change of look, ask once, with ready answers, first one reco
 3. **What should people notice first?** the hero, the place, the speed, the fights
 4. **Runs on:** this computer, any laptop, phones too
 
+If the answers stay vague, show three quick pictures in different looks. People choose from pictures faster than from questions.
+
 Then show a short card and start without waiting:
 
 ```
@@ -33,6 +35,21 @@ Turn the chosen row into one set of numbers that every light, surface and effect
 | lowpoly | soft | plain flat faces | clean, slight glow |
 
 Keep one style for everything: same amount of texture, wear, edge rounding and color strength on every object. Mixed sources are the usual reason a game looks assembled.
+
+## Pixel art from real 3D
+
+Real models that turn and light correctly, drawn as clean pixel art. Good for weapons, ships and small worlds.
+
+- **Draw small, show big.** Render to a low-resolution picture, then enlarge by a whole number (2, 3, 4) with no smoothing. Keep the art pixel the same size on screen at every zoom.
+- **Few colors.** Turn brightness into 5 to 7 hand-picked tones per material. Do not let the computer mix in-between colors.
+- **Outlines** where one part meets another or depth jumps, one art pixel wide. Darker shades of the part look better than black.
+- **Keep it smooth.** Slow things hop, because they can only move by whole art pixels. This looks like a low frame rate but is not one. Snap the camera to the art-pixel grid, then shift the finished picture by the small part left over.
+- **Keep details big.** Anything under two art pixels shimmers. Leave it out or make it thicker.
+- No motion blur, and no blending with the last frame. Put the HUD on top at full resolution, or in the same pixel grid, never a mix.
+
+**Cartoon ink, the full-resolution cousin:** two or three light steps, shade tinted cool instead of black, and an outline made from a slightly larger copy of the model seen from behind. Keep the line about the same width on screen as the camera moves.
+
+**More looks to offer:** clay, paper cut-out, watercolor, woodblock print, blueprint, stained glass, tiny tilt-shift model, paper pop-up, glowing scan dots. Each needs one thing that carries it: clay needs fingerprints and slightly jumpy movement (12 poses a second), paper needs thickness and a shadow at every layer, print needs few colors slightly out of line. A texture laid over a normal scene does not make a style.
 
 ## Recipes
 

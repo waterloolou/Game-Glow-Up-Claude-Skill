@@ -359,6 +359,7 @@ export function createStage({
     flash: 0,
     heading: F.heading.value,
     enabled: true,
+    aimSun,
     get hour() {
       return hour;
     },
